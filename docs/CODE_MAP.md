@@ -26,10 +26,10 @@ Prepares the sentence pairs.
 | [`split()`](../src/attentive/data.py#L13) | Cuts a sentence into lower-case words and punctuation | Both languages are treated in the same way | `load` |
 | [`load()`](../src/attentive/data.py#L17) | Reads one part of the data | Training, validation or test | `main` in plots.py, `main` in train.py, `ready` in plots.py |
 | [`class Vocab`](../src/attentive/data.py#L22) | Gives every word a number | One for German and one for English | `main` in train.py |
-| [`.__init__()`](../src/attentive/data.py#L23) | Counts the words and keeps those seen at least twice | Words seen only once cannot be learned well |  |
-| [`.__len__()`](../src/attentive/data.py#L27) | Says how many words there are | The model needs to know this |  |
-| [`.number()`](../src/attentive/data.py#L30) | Turns words into numbers and adds an end mark | The model must also learn when to stop |  |
-| [`.words()`](../src/attentive/data.py#L33) | Turns numbers back into words | Stops at the end mark |  |
+| [`.__init__()`](../src/attentive/data.py#L23) | Counts the words and keeps those seen at least twice | Words seen only once cannot be learned well | runs when you create one |
+| [`.__len__()`](../src/attentive/data.py#L27) | Says how many words there are | The model needs to know this | runs for `len(x)` |
+| [`.number()`](../src/attentive/data.py#L30) | Turns words into numbers and adds an end mark | The model must also learn when to stop | any code that has one |
+| [`.words()`](../src/attentive/data.py#L33) | Turns numbers back into words | Stops at the end mark | any code that has one |
 | [`pad()`](../src/attentive/data.py#L42) | Fills short sentences up to the same length | A table needs rows of equal length | `cost` in train.py |
 
 ## model.py
@@ -39,19 +39,19 @@ The translator.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`class Table`](../src/attentive/model.py#L14) | Multiplies by a table of learned numbers | The basic building block | `Attention.__init__`, `GRU.__init__`, `Translator.__init__` |
-| [`.__init__()`](../src/attentive/model.py#L17) | Fills it with small random numbers | Learning needs a starting point |  |
-| [`.forward()`](../src/attentive/model.py#L22) | Runs it | Called whenever the layer is used |  |
+| [`.__init__()`](../src/attentive/model.py#L17) | Fills it with small random numbers | Learning needs a starting point | runs when you create one |
+| [`.forward()`](../src/attentive/model.py#L22) | Runs it | Called whenever the layer is used | runs when you call the object, as in `x(...)` |
 | [`class GRU`](../src/attentive/model.py#L26) | A memory cell with gates | Reads and writes sentences one word at a time | `Translator.__init__` |
-| [`.__init__()`](../src/attentive/model.py#L29) | Creates its tables | The memory table starts as a rotation, which helps it remember |  |
-| [`.forward()`](../src/attentive/model.py#L33) | Takes in one word and updates the memory | The gates decide what to keep |  |
+| [`.__init__()`](../src/attentive/model.py#L29) | Creates its tables | The memory table starts as a rotation, which helps it remember | runs when you create one |
+| [`.forward()`](../src/attentive/model.py#L33) | Takes in one word and updates the memory | The gates decide what to keep | runs when you call the object, as in `x(...)` |
 | [`class Attention`](../src/attentive/model.py#L39) | Decides which German words matter right now | The heart of this project | `Translator.__init__` |
-| [`.__init__()`](../src/attentive/model.py#L42) | Creates three small tables | They turn notes and thoughts into scores |  |
-| [`.forward()`](../src/attentive/model.py#L46) | Scores every German word and mixes them by share | Also returns the shares, for the pictures |  |
+| [`.__init__()`](../src/attentive/model.py#L42) | Creates three small tables | They turn notes and thoughts into scores | runs when you create one |
+| [`.forward()`](../src/attentive/model.py#L46) | Scores every German word and mixes them by share | Also returns the shares, for the pictures | runs when you call the object, as in `x(...)` |
 | [`class Translator`](../src/attentive/model.py#L53) | The whole model: reader, attention and writer | Can be built without attention, for comparison | `main` in train.py, `ready` in plots.py |
-| [`.__init__()`](../src/attentive/model.py#L54) | Creates all the parts | Word vectors must not start too small, or learning is very slow |  |
-| [`.read()`](../src/attentive/model.py#L64) | Reads the German sentence in both directions | Each word's note then knows its whole surroundings |  |
-| [`.step()`](../src/attentive/model.py#L79) | Writes one English word | Used for training and for translating |  |
-| [`.forward()`](../src/attentive/model.py#L86) | Runs through a whole sentence with the right answers given | This is how it learns |  |
+| [`.__init__()`](../src/attentive/model.py#L54) | Creates all the parts | Word vectors must not start too small, or learning is very slow | runs when you create one |
+| [`.read()`](../src/attentive/model.py#L64) | Reads the German sentence in both directions | Each word's note then knows its whole surroundings | `.forward()` |
+| [`.step()`](../src/attentive/model.py#L79) | Writes one English word | Used for training and for translating | `.forward()` |
+| [`.forward()`](../src/attentive/model.py#L86) | Runs through a whole sentence with the right answers given | This is how it learns | runs when you call the object, as in `x(...)` |
 | [`translate()`](../src/attentive/model.py#L97) | Writes a translation with beam search | Keeps the best five unfinished sentences at every step | `main` in train.py, `show` in plots.py |
 
 ## bleu.py
