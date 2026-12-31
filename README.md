@@ -1,4 +1,4 @@
-# Translate With Attention
+# Machine Translation Using Attention
 
 To translate a sentence, you look back at it. Before writing each English word, you check the German word it comes from. **Attention** gives a computer the same ability, and it is the idea that modern language models are built on.
 
@@ -126,7 +126,7 @@ Without attention, the score falls with every step in length. With attention, it
 
 ## Where it goes wrong
 
-- **Rare words.** Any word seen only once in training becomes `<rare>`. *Schwämmen und wassereimern* (sponges and buckets) came out as "`<rare>` and `<rare>`". Splitting words into pieces fixes this, as I show in [three-ways-to-split-words](https://github.com/bhargav0823aus-rgb/three-ways-to-split-words).
+- **Rare words.** Any word seen only once in training becomes `<rare>`. *Schwämmen und wassereimern* (sponges and buckets) came out as "`<rare>` and `<rare>`". Splitting words into pieces fixes this, as I show in [tokenisation-using-bpe-wordpiece-and-unigram](https://github.com/bhargav0823aus-rgb/tokenisation-using-bpe-wordpiece-and-unigram).
 - **It guesses what is common.** *Der etwas anstarrt* ("who is staring at something") became "is **cooking** something". The sentence is fluent and wrong.
 - **It only knows photo captions.** It has never seen a question, a joke or a news story.
 

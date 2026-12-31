@@ -24,7 +24,7 @@ class Table(nn.Module):
 
 
 class GRU(nn.Module):
-    """A memory cell with gates. I explain it step by step in networks-with-memory."""
+    """A memory cell with gates. I explain it step by step in rnn-gru-and-lstm-from-scratch."""
 
     def __init__(self, n_in, size):
         super().__init__()

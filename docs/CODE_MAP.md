@@ -1,4 +1,4 @@
-# Code map: Translate With Attention
+# Code map: Machine Translation Using Attention
 
 Every file, class, method and function in this project: what it does, and why it is there.
 

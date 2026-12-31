@@ -1,5 +1,5 @@
 [project]
-name = "translate-with-attention"
+name = "machine-translation-using-attention"
 version = "0.1.0"
 description = "German to English translation with attention, from scratch"
 requires-python = ">=3.10"
