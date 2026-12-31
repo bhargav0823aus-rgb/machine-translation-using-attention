@@ -40,17 +40,17 @@ The translator.
 |---|---|---|---|
 | [`class Table`](../src/attentive/model.py#L14) | Multiplies by a table of learned numbers | The basic building block | `Attention.__init__`, `GRU.__init__`, `Translator.__init__` |
 | [`.__init__()`](../src/attentive/model.py#L17) | Fills it with small random numbers | Learning needs a starting point | runs when you create one |
-| [`.forward()`](../src/attentive/model.py#L22) | Runs it | Called whenever the layer is used | runs when you call the object, as in `x(...)` |
+| [`.forward()`](../src/attentive/model.py#L22) | Multiplies the input by the table and adds the shift | Attention, the memory cells and the output are all built from this step | runs when you call the object, as in `x(...)` |
 | [`class GRU`](../src/attentive/model.py#L26) | A memory cell with gates | Reads and writes sentences one word at a time | `Translator.__init__` |
-| [`.__init__()`](../src/attentive/model.py#L29) | Creates its tables | The memory table starts as a rotation, which helps it remember | runs when you create one |
+| [`.__init__()`](../src/attentive/model.py#L29) | Creates one table for new words and one for the memory | The memory table starts as a rotation, which helps it remember | runs when you create one |
 | [`.forward()`](../src/attentive/model.py#L33) | Takes in one word and updates the memory | The gates decide what to keep | runs when you call the object, as in `x(...)` |
 | [`class Attention`](../src/attentive/model.py#L39) | Decides which German words matter right now | The heart of this project | `Translator.__init__` |
 | [`.__init__()`](../src/attentive/model.py#L42) | Creates three small tables | They turn notes and thoughts into scores | runs when you create one |
 | [`.forward()`](../src/attentive/model.py#L46) | Scores every German word and mixes them by share | Also returns the shares, for the pictures | runs when you call the object, as in `x(...)` |
 | [`class Translator`](../src/attentive/model.py#L53) | The whole model: reader, attention and writer | Can be built without attention, for comparison | `main` in train.py, `ready` in plots.py |
-| [`.__init__()`](../src/attentive/model.py#L54) | Creates all the parts | Word vectors must not start too small, or learning is very slow | runs when you create one |
+| [`.__init__()`](../src/attentive/model.py#L54) | Creates the word vectors, the reader, the attention and the writer | The word vectors must not start too small, or learning is very slow | runs when you create one |
 | [`.read()`](../src/attentive/model.py#L64) | Reads the German sentence in both directions | Each word's note then knows its whole surroundings | `.forward()` |
-| [`.step()`](../src/attentive/model.py#L79) | Writes one English word | Used for training and for translating | `.forward()` |
+| [`.step()`](../src/attentive/model.py#L79) | Looks at the German, then scores every English word for one position | Training and translating share this step, so they cannot drift apart | `.forward()` |
 | [`.forward()`](../src/attentive/model.py#L86) | Runs through a whole sentence with the right answers given | This is how it learns | runs when you call the object, as in `x(...)` |
 | [`translate()`](../src/attentive/model.py#L97) | Writes a translation with beam search | Keeps the best five unfinished sentences at every step | `main` in train.py, `show` in plots.py |
 
@@ -79,7 +79,7 @@ Draws where the model looks, and the results.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`ready()`](../src/attentive/plots.py#L19) | Loads a trained model | Used for the examples | `main` |
+| [`ready()`](../src/attentive/plots.py#L19) | Loads a trained translator and both word lists | The pictures and examples come from the saved model, with no new training | `main` |
 | [`show()`](../src/attentive/plots.py#L26) | Draws the attention map of one sentence | Makes attention visible | `main` |
 | [`main()`](../src/attentive/plots.py#L38) | Draws both pictures and prints some translations | Produces the pictures in the README | you, from the command line |
 
